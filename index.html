@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Infinite Reasons to Love You ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+
+            background:
+                radial-gradient(circle at 20% 20%, #ffb6d9 0%, transparent 30%),
+                radial-gradient(circle at 80% 80%, #c7b6ff 0%, transparent 30%),
+                linear-gradient(135deg, #160b22, #321334, #24103b);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        /* Background glow */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 105, 180, 0.15);
+            filter: blur(100px);
+            border-radius: 50%;
+            top: -200px;
+            left: -200px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: rgba(170, 120, 255, 0.15);
+            filter: blur(100px);
+            border-radius: 50%;
+            bottom: -200px;
+            right: -200px;
+            z-index: -1;
+        }
+
+        /* Main card */
+
+        .container {
+            width: min(700px, 100%);
+            text-align: center;
+            padding: 45px 30px;
+
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            border-radius: 30px;
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.35),
+                inset 0 1px rgba(255, 255, 255, 0.15);
+
+            animation: appear 1.2s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Title */
+
+        .small-title {
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(42px, 8vw, 70px);
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 20px;
+
+            background: linear-gradient(
+                90deg,
+                #fff,
+                #ffc9e4,
+                #fff
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro {
+            max-width: 500px;
+            margin: auto;
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.75;
+        }
+
+        /* Heart */
+
+        .main-heart {
+            font-size: 55px;
+            margin: 25px 0;
+            display: inline-block;
+
+            animation:
+                heartbeat 1.5s infinite,
+                floatHeart 3s ease-in-out infinite;
+
+            filter: drop-shadow(0 0 20px rgba(255, 100, 180, 0.6));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.18);
+            }
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -10px;
+            }
+        }
+
+        /* Reason box */
+
+        .reason-box {
+            min-height: 150px;
+            margin: 25px 0;
+
+            padding: 35px 25px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+
+            transition: 0.4s ease;
+        }
+
+        .reason-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.11);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        #reason {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(22px, 4vw, 31px);
+            line-height: 1.4;
+        }
+
+        /* Counter */
+
+        .counter {
+            font-size: 12px;
+            letter-spacing: 2px;
+            opacity: 0.55;
+            margin-bottom: 20px;
+        }
+
+        /* Button */
+
+        button {
+            border: none;
+            outline: none;
+            cursor: pointer;
+
+            padding: 15px 28px;
+
+            border-radius: 50px;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+
+            color: #35162e;
+
+            background: linear-gradient(
+                135deg,
+                #ffd2e8,
+                #fff
+            );
+
+            box-shadow:
+                0 10px 30px rgba(255, 170, 210, 0.25);
+
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow:
+                0 15px 35px rgba(255, 170, 210, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            opacity: 0.5;
+        }
+
+        /* Floating hearts */
+
+        .floating-heart {
+            position: fixed;
+            bottom: -30px;
+
+            pointer-events: none;
+
+            animation: rise linear forwards;
+
+            z-index: 1;
+        }
+
+        @keyframes rise {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5) rotate(0deg);
+            }
+
+            15% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform:
+                    translateY(-110vh)
+                    scale(1.2)
+                    rotate(30deg);
+            }
+        }
+
+        /* Reason animation */
+
+        .reason-animation {
+            animation: reasonIn 0.6s ease;
+        }
+
+        @keyframes reasonIn {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 35px 20px;
+                border-radius: 25px;
+            }
+
+            .reason-box {
+                min-height: 170px;
+            }
+
+            .intro {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="small-title">
+            for you, my jaja ♡
+        </div>
+
+        <h1>
+            Infinite Reasons
+        </h1>
+
+        <p class="intro">
+            I could write a thousand reasons, a million reasons,
+            and somehow it still wouldn't be enough to explain
+            why you're so special to me, dazhly.
+        </p>
+
+        <div class="main-heart">
+            ♡
+        </div>
+
+        <div class="reason-box">
+            <div id="reason">
+                Because you make ordinary moments feel special.
+            </div>
+        </div>
+
+        <div class="counter">
+            REASON #<span id="counter">1</span>
+        </div>
+
+        <button onclick="nextReason()">
+            another reason ♡
+        </button>
+
+        <div class="footer">
+            no matter how many reasons I write,
+            there will always be another one.
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const reasons = [
+
+    "Because you make ordinary moments feel special.",
+    "Because your presence makes everything feel a little lighter.",
+    "Because you make me smile without even trying.",
+    "Because talking to you never gets boring.",
+    "Because you make me appreciate the little things.",
+    "Because I can be myself when I'm with you.",
+    "Because your happiness matters to me.",
+    "Because you make my days more meaningful.",
+    "Because even our simplest conversations mean something to me.",
+    "Because you have a way of making me feel understood.",
+
+    "Because I love learning more about you every day.",
+    "Because you make my heart feel warm.",
+    "Because you are someone I genuinely care about.",
+    "Because your existence makes my world brighter.",
+    "Because you make me look forward to tomorrow.",
+    "Because you remind me that love can be gentle.",
+    "Because you make me smile at my phone.",
+    "Because I love all the little things that make you who you are.",
+    "Because being around you feels comforting.",
+    "Because even silence with you feels comfortable.",
+
+    "Because I love listening to your thoughts.",
+    "Because I never get tired of knowing you.",
+    "Because you make my heart choose you again and again.",
+    "Because you inspire me to become better.",
+    "Because you deserve to know how special you are.",
+    "Because you bring a kind of happiness I can't explain.",
+    "Because I love the person you are.",
+    "Because you make memories worth keeping.",
+    "Because somehow, you became one of my favorite parts of life.",
+    "Because I care about the little details of your day.",
+
+    "Because your smile can change my entire mood.",
+    "Because you make me feel lucky.",
+    "Because you are worth choosing every day.",
+    "Because I love how our conversations can go from silly to serious.",
+    "Because you make me feel appreciated.",
+    "Because I want to celebrate your little victories with you.",
+    "Because I want to be there when things get difficult.",
+    "Because you make my world feel less lonely.",
+    "Because I never want to take you for granted.",
+    "Because every version of you is worth knowing.",
+
+    "Because you make my heart feel at home.",
+    "Because I love the way you care.",
+    "Because you make waiting feel worth it.",
+    "Because you create beautiful memories without even realizing it.",
+    "Because you are simply you, and that's enough.",
+    "Because you make me feel heard.",
+    "Because you make me feel safe being honest.",
+    "Because I love hearing about your day.",
+    "Because I care about what makes you happy.",
+    "Because your little habits make you uniquely you.",
+
+    "Because you make difficult days feel easier.",
+    "Because you make happy days even happier.",
+    "Because I love seeing you excited about something.",
+    "Because your dreams matter to me.",
+    "Because I want to see you succeed.",
+    "Because I love the way you express yourself.",
+    "Because you make me laugh at the most unexpected moments.",
+    "Because you make even random conversations memorable.",
+    "Because I enjoy discovering new things about you.",
+    "Because you make me feel like I matter.",
+
+    "Because I love how genuine you are.",
+    "Because you don't have to pretend around me.",
+    "Because you remind me to appreciate today.",
+    "Because you make my heart feel full.",
+    "Because you are someone I can always think about and smile.",
+    "Because I love your perspective on things.",
+    "Because you make ordinary days worth remembering.",
+    "Because I love sharing little moments with you.",
+    "Because you make me excited for the future.",
+    "Because you are one of the people I treasure most.",
+
+    "Because I love how you make me feel understood.",
+    "Because you make me want to communicate instead of giving up.",
+    "Because you make me appreciate what we have.",
+    "Because I love the way you listen.",
+    "Because you make me feel valued.",
+    "Because I love seeing you happy.",
+    "Because your happiness can make me happy too.",
+    "Because I love being part of your little moments.",
+    "Because you make my heart softer.",
+    "Because you make love feel like something worth cherishing.",
+
+    "Because I love the way you make memories unforgettable.",
+    "Because you make me grateful for meeting you.",
+    "Because I love knowing that there is someone like you in my life.",
+    "Because you make me want to keep choosing kindness.",
+    "Because you make me believe in beautiful possibilities.",
+    "Because I love how much personality you have.",
+    "Because you make every conversation feel special.",
+    "Because I love your little reactions.",
+    "Because I love seeing the things that make you excited.",
+    "Because you are someone I can never replace.",
+
+    "Because I love how much you mean to me.",
+    "Because you make my heart smile.",
+    "Because you make life a little more beautiful.",
+    "Because I love having you in my thoughts.",
+    "Because you make me want to make more memories.",
+    "Because I love the comfort you bring.",
+    "Because you make me feel grateful for the present.",
+    "Because you are worth every effort.",
+    "Because I love you for all the things you are and all the things you are becoming.",
+    "Because after all these reasons, I still haven't run out of reasons to love you. ♡"
+
+];
+
+        let currentReason = 0;
+
+        const reasonElement =
+            document.getElementById("reason");
+
+        const counterElement =
+            document.getElementById("counter");
+
+
+        function nextReason() {
+
+            currentReason++;
+
+            /*
+             * When we reach the end,
+             * start again so the reasons
+             * are technically infinite.
+             */
+
+            if (currentReason >= reasons.length) {
+                currentReason = 0;
+            }
+
+            reasonElement.classList.remove(
+                "reason-animation"
+            );
+
+            /*
+             * Force browser to restart animation
+             */
+
+            void reasonElement.offsetWidth;
+
+            reasonElement.classList.add(
+                "reason-animation"
+            );
+
+            reasonElement.textContent =
+                reasons[currentReason];
+
+            counterElement.textContent =
+                currentReason + 1;
+
+            createHeartBurst();
+
+        }
+
+
+        /* Floating hearts */
+
+        function createFloatingHeart() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.classList.add(
+                "floating-heart"
+            );
+
+            const hearts = [
+                "♡",
+                "♥",
+                "❤",
+                "♡",
+                "♥"
+            ];
+
+            heart.textContent =
+                hearts[
+                    Math.floor(
+                        Math.random() * hearts.length
+                    )
+                ];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (12 + Math.random() * 22) + "px";
+
+            heart.style.animationDuration =
+                (5 + Math.random() * 6) + "s";
+
+            heart.style.opacity =
+                0.3 + Math.random() * 0.5;
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 12000);
+        }
+
+
+        /* Heart burst when button is clicked */
+
+        function createHeartBurst() {
+
+            for (let i = 0; i < 7; i++) {
+
+                setTimeout(() => {
+
+                    const heart =
+                        document.createElement("div");
+
+                    heart.classList.add(
+                        "floating-heart"
+                    );
+
+                    heart.textContent = "♡";
+
+                    heart.style.left =
+                        (45 + Math.random() * 10) + "vw";
+
+                    heart.style.fontSize =
+                        (15 + Math.random() * 20) + "px";
+
+                    heart.style.animationDuration =
+                        (3 + Math.random() * 2) + "s";
+
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 6000);
+
+                }, i * 100);
+            }
+        }
+
+
+        /* Automatically create background hearts */
+
+        setInterval(
+            createFloatingHeart,
+            700
+        );
+
+
+    </script>
+
+</body>
+</html>
